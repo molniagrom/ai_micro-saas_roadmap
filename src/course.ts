@@ -5,28 +5,28 @@ export const languages: Language[] = ['ru', 'en', 'pl']
 export const translate = (language: Language, value: Localized) => value[languages.indexOf(language)]
 
 export const modules = [
-  { id: 'idea', icon: 'light', color: 'violet', week: '1', hours: 7, theory: 2,
+  { id: 'idea', icon: 'light', week: '1', hours: 7, theory: 2,
     title: ['Поиск и оценка идеи', 'Finding and evaluating an idea', 'Szukanie i ocena pomysłu'],
     goal: ['Сформулируй гипотезу и оцени, какую проблему стоит решить.', 'Form a hypothesis and assess which problem is worth solving.', 'Sformułuj hipotezę i oceń, który problem warto rozwiązać.'],
     tasks: [
       ['Сформулирована гипотеза продукта', 'Form a product hypothesis', 'Sformułuj hipotezę produktu'],
       ['Определена целевая аудитория', 'Define the target audience', 'Określ grupę docelową'],
     ] },
-  { id: 'interviews', icon: 'people', color: 'pink', week: '2–3', hours: 12, theory: 2,
+  { id: 'interviews', icon: 'people', week: '2–3', hours: 12, theory: 2,
     title: ['Интервью с пользователями', 'Customer Development', 'Wywiady z użytkownikami'],
     goal: ['Проведи 10–15 интервью с соискателями и найди повторяющуюся проблему.', 'Interview 10–15 job seekers and identify a recurring problem.', 'Przeprowadź 10–15 wywiadów i znajdź powtarzający się problem.'],
     tasks: [
       ['Проведено 10–15 интервью', 'Conduct 10–15 interviews', 'Przeprowadź 10–15 wywiadów'],
       ['Подтверждена повторяющаяся проблема', 'Confirm a recurring problem', 'Potwierdź powtarzający się problem'],
     ] },
-  { id: 'market', icon: 'chart', color: 'blue', week: '4', hours: 9, theory: 2,
+  { id: 'market', icon: 'chart', week: '4', hours: 9, theory: 2,
     title: ['Исследование рынка', 'Market research', 'Badanie rynku'],
     goal: ['Сравни конкурентов, оцени спрос и выбери целевую аудиторию.', 'Compare competitors, assess demand and choose a target audience.', 'Porównaj konkurentów, oceń popyt i wybierz grupę docelową.'],
     tasks: [
       ['Изучены прямые и непрямые конкуренты', 'Study direct and indirect competitors', 'Zbadaj bezpośrednią i pośrednią konkurencję'],
       ['Найдено потенциальное конкурентное преимущество', 'Identify a potential competitive advantage', 'Znajdź potencjalną przewagę konkurencyjną'],
     ] },
-  { id: 'validation', icon: 'flask', color: 'orange', week: '5–6', hours: 14, theory: 2,
+  { id: 'validation', icon: 'flask', week: '5–6', hours: 14, theory: 2,
     title: ['Валидация без кода', 'No-code validation', 'Walidacja bez kodu'],
     goal: ['Проверь интерес и готовность платить с помощью лендинга и Concierge MVP.', 'Test interest and willingness to pay with a landing page and a Concierge MVP.', 'Sprawdź zainteresowanie i gotowość do zapłaty za pomocą strony i Concierge MVP.'],
     tasks: [
@@ -34,14 +34,14 @@ export const modules = [
       ['Проведён Concierge MVP', 'Run a Concierge MVP experiment', 'Przeprowadź eksperyment Concierge MVP'],
       ['Проверена готовность платить', 'Test willingness to pay', 'Sprawdź gotowość do zapłaty'],
     ] },
-  { id: 'mvp', icon: 'code', color: 'green', week: '7–9', hours: 20, theory: 4,
+  { id: 'mvp', icon: 'code', week: '7–9', hours: 20, theory: 4,
     title: ['Создание MVP', 'MVP development', 'Budowa MVP'],
     goal: ['Подготовь PRD и выпусти первую рабочую версию продукта.', 'Write a PRD and release the first working version.', 'Przygotuj PRD i opublikuj pierwszą działającą wersję.'],
     tasks: [
       ['Подготовлен PRD продукта', 'Write the product PRD', 'Przygotuj PRD produktu'],
       ['Разработан и опубликован MVP', 'Develop and publish the MVP', 'Zbuduj i opublikuj MVP'],
     ] },
-  { id: 'launch', icon: 'rocket', color: 'violet', week: '10', hours: 10, theory: 2,
+  { id: 'launch', icon: 'rocket', week: '10', hours: 10, theory: 2,
     title: ['Запуск и монетизация', 'Launch and monetization', 'Start i monetyzacja'],
     goal: ['Привлеки первых пользователей, измерь удержание и протестируй тариф.', 'Acquire your first users, measure retention and test a pricing plan.', 'Pozyskaj pierwszych użytkowników, zmierz retencję i przetestuj cenę.'],
     tasks: [
@@ -90,4 +90,3 @@ export const glossary: [string, Localized][] = [
 
 export const taskId = (module: CourseModule, index: number) => `${module.id}-${index}`
 export const taskIds = modules.flatMap(module => module.tasks.map((_, index) => taskId(module, index)))
-

@@ -237,7 +237,7 @@ function App() {
               <div className="hero-tag"><Icon name="sparkle" size={15} />{t('Бесплатный практический курс', 'Free practical course', 'Bezpłatny kurs praktyczny')}</div>
               <h1>{t('От идеи до запуска', 'From idea to launch', 'Od pomysłu do premiery')}<br /><em>AI Micro-SaaS</em></h1>
               <p>{t('Проверь спрос, создай MVP и привлеки первых пользователей на примере AI Job Search Assistant.', 'Validate demand, build an MVP and find your first users with AI Job Search Assistant as the course project.', 'Sprawdź popyt, zbuduj MVP i pozyskaj pierwszych użytkowników na przykładzie AI Job Search Assistant.')}</p>
-              <a className="button hero-button" href={nextModule ? `#${nextModule.id}` : '#checklist'}>
+              <a className="button primary hero-button" href={nextModule ? `#${nextModule.id}` : '#checklist'}>
                 {progress.size === 0 ? t('Начать обучение', 'Start learning', 'Rozpocznij naukę') : nextModule ? t('Продолжить обучение', 'Continue learning', 'Kontynuuj naukę') : t('Проверить результаты', 'Review results', 'Sprawdź wyniki')}<Icon name="arrow" size={18} />
               </a>
             </div>
@@ -248,7 +248,7 @@ function App() {
               ['clock', t('6–8 часов', '6–8 hours', '6–8 godzin'), t('Нагрузка в неделю', 'Per week', 'Tygodniowo')],
               ['layers', t('60–80 часов', '60–80 hours', '60–80 godzin'), t('Общий объём', 'Total study time', 'Łączny czas nauki')],
               ['gift', '0 €', t('Стоимость курса', 'Course price', 'Cena kursu')],
-            ].map(([icon, value, label]) => <div className="stat panel" key={icon}>
+            ].map(([icon, value, label]) => <div className={icon === 'gift' ? 'stat panel stat-price' : 'stat panel'} key={icon}>
               <span className="stat-icon"><Icon name={icon} size={21} /></span>
               <div><strong>{value}</strong><span>{label}</span></div>
             </div>)}
@@ -260,7 +260,7 @@ function App() {
                 {modules.map((module, index) => {
                   const complete = module.tasks.every((_, i) => progress.has(taskId(module, i)))
                   return <a className="module-card panel" href={`#${module.id}`} key={module.id}>
-                    <div className="module-card-top"><span className={`module-icon ${module.color}`}><Icon name={module.icon} size={22} /></span><span className={`module-number ${complete ? 'complete' : ''}`}>{complete ? <><Icon name="check" size={13} />{t('Готово', 'Complete', 'Ukończono')}</> : `${t('Модуль', 'Module', 'Moduł')} ${String(index + 1).padStart(2, '0')}`}</span></div>
+                    <div className="module-card-top"><span className="module-icon"><Icon name={module.icon} size={22} /></span><span className={`module-number ${complete ? 'complete' : ''}`}>{complete ? <><Icon name="check" size={13} />{t('Готово', 'Complete', 'Ukończono')}</> : `${t('Модуль', 'Module', 'Moduł')} ${String(index + 1).padStart(2, '0')}`}</span></div>
                     <h3>{translate(language, module.title)}</h3>
                     <p>{translate(language, module.goal)}</p>
                     <div className="module-card-footer"><span><Icon name="calendar" size={14} />{weekLabel(module.week)}</span><span><Icon name="clock" size={14} />{module.hours} {unitHours}</span><span className="module-arrow"><Icon name="arrow" size={17} /></span></div>
@@ -278,7 +278,7 @@ function App() {
               </section>
               <section className="panel insight study">
                 <div className="insight-title"><span className="stat-icon"><Icon name="clock" size={20} /></span><h2>{t('Учебное время', 'Study time', 'Czas nauki')}</h2></div>
-                {modules.map(module => <div className={`study-item ${module.color}`} key={module.id}>
+                {modules.map(module => <div className="study-item" key={module.id}>
                   <div><span>{translate(language, module.title)}</span><strong>{module.hours} {unitHours}</strong></div>
                   <progress value={module.hours} max={20} aria-label={translate(language, module.title)} aria-valuetext={`${module.hours} ${unitHours}`} />
                 </div>)}
@@ -318,7 +318,7 @@ function App() {
               {copyState === 'fallback' && <label className="copy-fallback">{t('Выдели и скопируй текст', 'Select and copy the text', 'Zaznacz i skopiuj tekst')}<textarea readOnly rows={6} value={checklistText()} onFocus={event => event.target.select()} /></label>}
             </div>
             <div className="checklist-grid">{modules.map(module => <section className="panel module-tasks" key={module.id}>
-              <h2><span className={`module-icon ${module.color}`}><Icon name={module.icon} size={21} /></span><a href={`#${module.id}`}>{translate(language, module.title)}</a></h2>{tasks(module)}
+              <h2><span className="module-icon"><Icon name={module.icon} size={21} /></span><a href={`#${module.id}`}>{translate(language, module.title)}</a></h2>{tasks(module)}
             </section>)}</div>
           </>}
           {page.id === 'glossary' && <section className="panel glossary">
