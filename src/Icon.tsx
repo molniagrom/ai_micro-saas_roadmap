@@ -1,0 +1,35 @@
+const paths: Record<string, string> = {
+  rocket: 'M4.5 16.5c-1.5 1.3-2 4-2 4s2.7-.5 4-2M12 15l-3-3m3 3c1.2-.5 2.5-1.2 4-2.5 4-3.3 4.5-9 4.5-9s-5.7.5-9 4.5c-1.3 1.5-2 2.8-2.5 4m3 3-1 4 3-1 2-5.5M9 12l-4 1 1-3 5.5-2M15.5 8.5h.01',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15',
+  checkSquare: 'M9 11l3 3L22 4M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12',
+  book: 'M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14',
+  light: 'M9 18h6m-5 4h4m-2-20a6 6 0 0 0-4 10.5C9 13.5 9 15 9 16h6c0-1 0-2.5 1-3.5A6 6 0 0 0 12 2z',
+  people: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z',
+  chart: 'M3 3v17h18M8 15v-4m5 4V7m5 8V4',
+  flask: 'M9 3h6m-5 0v7L5 18a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8',
+  code: 'M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16',
+  arrow: 'M4 12h15m-6-6 6 6-6 6',
+  back: 'M20 12H5m6 6-6-6 6-6',
+  chevron: 'M9 6l6 6-6 6',
+  down: 'M6 9l6 6 6-6',
+  clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zm-10-6v6l4 2',
+  calendar: 'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',
+  layers: 'M12 3l10 5-10 5L2 8zm10 9-10 5-10-5m20 4-10 5-10-5',
+  gift: 'M3 8h18v4H3zM5 12v9h14v-9M12 8v13m0-13H8a3 3 0 1 1 3-3l1 3zm0 0h4a3 3 0 1 0-3-3l-1 3z',
+  globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z',
+  target: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zm-4 0a6 6 0 1 1-12 0 6 6 0 0 1 12 0zm-6 0h.01',
+  flag: 'M4 22V4c5-4 9 4 16 0v11c-7 4-11-4-16 0',
+  copy: 'M8 8h12v12H8zM16 8V4H4v12h4',
+  check: 'M4 12l5 5L20 6',
+  search: 'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0zm-2 4 6 6',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  moon: 'M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35z',
+  sun: 'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4',
+  close: 'M6 6l12 12M6 18 18 6',
+  sparkle: 'M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7L12 2z',
+}
+
+export function Icon({ name, size = 20 }: { name: string; size?: number }) {
+  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
+}
