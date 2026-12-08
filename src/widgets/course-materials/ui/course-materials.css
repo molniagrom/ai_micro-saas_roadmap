@@ -6,6 +6,8 @@
 .lesson li + li { margin-top: 4px; }
 .lesson a:not(.button) { color: var(--info); text-decoration: underline; text-underline-offset: 2px; }
 .lesson code { color: var(--primary); background: var(--surface-subtle); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+.lesson pre { margin: 0; max-width: 100%; overflow: auto; padding: 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-subtle); tab-size: 2; }
+.lesson pre code { display: block; padding: 0; background: none; color: var(--ink); border-radius: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
 .lesson blockquote { margin: 0; border-left: 3px solid var(--primary); background: var(--surface-subtle); padding: 12px 15px; border-radius: 0 7px 7px 0; }
 .language-note { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; color: var(--info); }
 .table-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 8px; }

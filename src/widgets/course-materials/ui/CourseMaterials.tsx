@@ -25,6 +25,9 @@ function inline(text: string): ReactNode[] {
 
 function renderBlock(block: string, language: Language) {
   const lines = block.split('\n')
+  if (block.startsWith('```')) {
+    return <pre tabIndex={0}><code>{lines.slice(1, -1).join('\n')}</code></pre>
+  }
   if (block.startsWith(':::') && exercises.has(block.slice(3))) return <Calculator exercise={block.slice(3) as Exercise} language={language} />
   if (block.startsWith('### ')) return <h3>{inline(block.slice(4))}</h3>
   if (block.startsWith('> ')) return <blockquote>{inline(block.slice(2))}</blockquote>
@@ -44,7 +47,10 @@ function renderBlock(block: string, language: Language) {
 
 export function CourseMaterials({ id, language }: { id: string; language: Language }) {
   const text = lessons[`../content/${id}.md`] ?? ''
-  const blocks = text.replaceAll('\r', '').trim().split(/\n\s*\n/)
+  const blocks = text.replaceAll('\r', '').trim()
+    .split(/(^```[^\n]*\n[\s\S]*?^```[ \t]*$)/m)
+    .flatMap(part => part.startsWith('```') ? [part] : part.split(/\n\s*\n/))
+    .filter(block => block.trim())
   return <div className="lesson" lang="ru">
     {language !== 'ru' && <p className="language-note" lang={language}><Icon name="globe" size={17} />{translate(language, ['', 'Original course material in Russian', 'Oryginalne materiały w języku rosyjskim'])}</p>}
     {blocks.map((block, i) => <Fragment key={i}>
