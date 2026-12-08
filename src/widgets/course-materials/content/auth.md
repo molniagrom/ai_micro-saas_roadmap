@@ -8,10 +8,10 @@
 
 ### Шаг 1. Подготовь минимальный запуск
 
-**1.1. Размести два приложения.** Используй один репозиторий с apps/web для существующего фронтенда и apps/api для API. Если у тебя уже другая рабочая структура, адаптируй пути: переносить проект ради урока не требуется. Отдельная .git внутри API не нужна. FSD остаётся внутри web/src, серверный код группируется по модулям.
+**1.1. Используй текущую структуру проекта.** Репозиторий называется `phychology.flow_mono-repo`. В его корне уже находятся `phychology.flow_back` (API/backend) и `phychology.flow_front` (frontend); `.idea` — настройки IDE. Работай в этих папках на их текущих местах; не переименовывай и не переноси проекты ради примеров. Отдельная `.git` внутри backend не нужна. FSD остаётся внутри исходников frontend, серверный код группируется по модулям.
 
 ```text
-apps/api/
+phychology.flow_back/
   package.json
   tsconfig.json
   .env.example
@@ -32,14 +32,15 @@ apps/api/
 
 **1.2. Подготовь инструменты.** Нужны Node.js поддерживаемой LTS-ветки, pnpm и локальная PostgreSQL. Сверь engines выбранных пакетов с node --version. Команды ниже используют pnpm; не смешивай lockfiles разных менеджеров. DBeaver — необязательный SQL-клиент: он подключается к отдельно запущенной PostgreSQL.
 
-Если используешь pnpm workspace, в корневом pnpm-workspace.yaml добавь apps/* в packages. В уже существующий workspace добавь путь, сохранив другие настройки. Для нового workspace достаточно:
+Если используешь pnpm workspace, в корневом `pnpm-workspace.yaml` явно добавь существующие `phychology.flow_back` и `phychology.flow_front` в `packages`. В уже существующий workspace добавь эти пути, сохранив другие настройки. Например:
 
 ```yaml
 packages:
-  - 'apps/*'
+  - 'phychology.flow_back'
+  - 'phychology.flow_front'
 ```
 
-**1.3. Настрой API-пакет.** Открой терминал WebStorm именно в apps/api. Если package.json ещё нет, выполни pnpm init. Затем установи зависимости продукта; в самом сайте курса они не нужны.
+**1.3. Настрой API-пакет.** Открой терминал WebStorm именно в phychology.flow_back. Если package.json ещё нет, выполни pnpm init. Затем установи зависимости продукта; в самом сайте курса они не нужны.
 
 ```powershell
 pnpm add express@5 pg zod@4 argon2 cookie-parser express-rate-limit
@@ -48,7 +49,7 @@ pnpm add -D typescript tsx @types/node @types/express @types/pg @types/cookie-pa
 
 Это выбранные библиотеки урока: Express принимает HTTP, pg выполняет SQL, Zod проверяет input, argon2 хеширует пароли, cookie-parser разбирает Cookie, express-rate-limit ограничивает попытки. dotenv здесь нужен CLI миграций для чтения .env. Не добавляй JWT, Redis и ORM для этой задачи.
 
-Добавь в package.json API поле type со значением module и scripts ниже, сохранив остальные поля и зависимости. Команды запускай из apps/api.
+Добавь в package.json API поле type со значением module и scripts ниже, сохранив остальные поля и зависимости. Команды запускай из phychology.flow_back.
 
 ```json
 {
@@ -86,7 +87,7 @@ pnpm add -D typescript tsx @types/node @types/express @types/pg @types/cookie-pa
 
 **1.4. Подключи PostgreSQL.** В DBeaver подключись к локальному серверу, создай отдельные базы phychology_flow_dev и phychology_flow_test. Для приложения используй отдельного локального пользователя с правами только на эти учебные базы, без superuser. Имя, пароль и порт подставь свои. DATABASE_URL указывает на уже существующую БД; миграция её не создаёт.
 
-Создай apps/api/.env.example с шаблоном ниже. Скопируй его в .env, замени YOUR_LOCAL_PASSWORD локальным паролем. В URL специальные символы credentials нужно percent-encode. Не коммить .env. Для pnpm start передавай переменные окружения отдельно: этот script сам .env не загружает.
+Создай phychology.flow_back/.env.example с шаблоном ниже. Скопируй его в .env, замени YOUR_LOCAL_PASSWORD локальным паролем. В URL специальные символы credentials нужно percent-encode. Не коммить .env. Для pnpm start передавай переменные окружения отдельно: этот script сам .env не загружает.
 
 ```dotenv
 DATABASE_URL=postgresql://flow_app:YOUR_LOCAL_PASSWORD@localhost:5432/phychology_flow_dev
@@ -224,7 +225,7 @@ user — DTO: выбери перечисленные поля явно. passwor
 
 ### Шаг 3. Создай и проверь миграцию
 
-**3.1. Создай файл.** Из apps/api выполни команду. Пример использует .mjs, чтобы формат ESM миграции был явным.
+**3.1. Создай файл.** Из phychology.flow_back выполни команду. Пример использует .mjs, чтобы формат ESM миграции был явным.
 
 ```powershell
 pnpm exec node-pg-migrate create init-auth --migration-file-language mjs
@@ -499,9 +500,9 @@ SELECT user_id, created_at, expires_at, revoked_at FROM auth_sessions;
 
 ### Шаг 7. Подготовь frontend, HTTP-клиент и модель сессии
 
-**7.1. Проверь исходную точку.** Работай в apps/web продукта phychology.flow. У тебя должны запускаться React/Vite и API из шагов 1–6. В браузере по адресу http://localhost:5173/api/v1/health ожидается 200. Все запросы ниже идут через относительный /api, поэтому используют Vite proxy и origin фронтенда. Сам сайт курса не подключается к твоей БД.
+**7.1. Проверь исходную точку.** Работай в phychology.flow_front продукта phychology.flow. У тебя должны запускаться React/Vite и API из шагов 1–6. В браузере по адресу http://localhost:5173/api/v1/health ожидается 200. Все запросы ниже идут через относительный /api, поэтому используют Vite proxy и origin фронтенда. Сам сайт курса не подключается к твоей БД.
 
-Проверь package.json фронтенда. Примеры рассчитаны на TanStack Query 5, React Router 7 в declarative mode, React Hook Form 7, Zod 4 и совместимую версию @hookform/resolvers. Если эти библиотеки уже используются, сохрани установленные совместимые версии и существующие providers. Не создавай второй Router или QueryClient. Если пакетов нет, установи их в apps/web:
+Проверь package.json фронтенда. Примеры рассчитаны на TanStack Query 5, React Router 7 в declarative mode, React Hook Form 7, Zod 4 и совместимую версию @hookform/resolvers. Если эти библиотеки уже используются, сохрани установленные совместимые версии и существующие providers. Не создавай второй Router или QueryClient. Если пакетов нет, установи их в phychology.flow_front:
 
 ```powershell
 pnpm add @tanstack/react-query@5 react-router@7 react-hook-form@7 @hookform/resolvers@5 zod@4
@@ -1206,7 +1207,7 @@ export function AppRoutes() {
 
 Моки подходят для ошибок формы и HTTP-клиента; проверку cookie и настоящего входа хотя бы один раз выполни с реальными web/API и тестовой PostgreSQL. У каждого теста должны быть свежие QueryClient и изолированные данные. Не сохраняй реальный пароль в fixtures, trace или видео.
 
-Из apps/web выполни существующие pnpm lint и pnpm build. Запусти pnpm typecheck, если такой script настроен; в Vite-шаблоне build часто уже включает tsc. Команду тестов возьми из package.json продукта. Если script отсутствует или проверка не запускалась, явно укажи это в отчёте, не отмечай её пройденной.
+Из phychology.flow_front выполни существующие pnpm lint и pnpm build. Запусти pnpm typecheck, если такой script настроен; в Vite-шаблоне build часто уже включает tsc. Команду тестов возьми из package.json продукта. Если script отсутствует или проверка не запускалась, явно укажи это в отчёте, не отмечай её пройденной.
 
 ### Если что-то не работает
 
