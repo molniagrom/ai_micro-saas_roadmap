@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { Calculator, type Exercise } from './Calculators'
 import { translate, type Language } from '@/shared/i18n'
 import { Icon } from '@/shared/ui/Icon'
@@ -23,30 +23,8 @@ function inline(text: string): ReactNode[] {
   return result
 }
 
-function JobDemo() {
-  const [show, setShow] = useState(false)
-  return <section className="exercise" lang="ru">
-    <h3>AI Job Search Assistant</h3>
-    <p>Демонстрационная вакансия из учебного проекта</p>
-    <div className="exercise-results">
-      <div><strong>Профиль кандидата</strong><p>Frontend Developer · React, TypeScript, Next.js · английский B1 · Молдова</p></div>
-      <div><strong>Текст вакансии</strong><p>Junior Frontend Developer · React, TypeScript, REST API · English B1 · Remote, EU residents only</p></div>
-    </div>
-    <button className="button primary" type="button" aria-expanded={show} aria-controls="demo-result" onClick={() => setShow(current => !current)}>{show ? 'Скрыть результат' : 'Показать пример анализа'}</button>
-    <div className="demo-result" id="demo-result" hidden={!show}>
-      <h4>Результат анализа</h4>
-      <ul>
-        <li>React, TypeScript и английский B1 соответствуют требованиям.</li>
-        <li>Опыт работы с REST API нужно уточнить.</li>
-        <li>Работодатель рассматривает резидентов ЕС. Уточни возможность работы из Молдовы до отклика.</li>
-      </ul>
-    </div>
-  </section>
-}
-
 function renderBlock(block: string, language: Language) {
   const lines = block.split('\n')
-  if (block === ':::job-demo') return <JobDemo />
   if (block.startsWith(':::') && exercises.has(block.slice(3))) return <Calculator exercise={block.slice(3) as Exercise} language={language} />
   if (block.startsWith('### ')) return <h3>{inline(block.slice(4))}</h3>
   if (block.startsWith('> ')) return <blockquote>{inline(block.slice(2))}</blockquote>
@@ -64,13 +42,13 @@ function renderBlock(block: string, language: Language) {
   return <p>{lines.map((line, i) => <Fragment key={i}>{i > 0 && <br />}{inline(line)}</Fragment>)}</p>
 }
 
-export function CourseMaterials({ id, language, module = false }: { id: string; language: Language; module?: boolean }) {
+export function CourseMaterials({ id, language }: { id: string; language: Language }) {
   const text = lessons[`../content/${id}.md`] ?? ''
   const blocks = text.replaceAll('\r', '').trim().split(/\n\s*\n/)
   return <div className="lesson" lang="ru">
     {language !== 'ru' && <p className="language-note" lang={language}><Icon name="globe" size={17} />{translate(language, ['', 'Original course material in Russian', 'Oryginalne materiały w języku rosyjskim'])}</p>}
-    {(module ? blocks.slice(3) : blocks).map((block, i) => <Fragment key={i}>
-      <div lang={block.startsWith(':::') && block !== ':::job-demo' ? language : undefined} className="lesson-block">{renderBlock(block, language)}</div>
+    {blocks.map((block, i) => <Fragment key={i}>
+      <div lang={block.startsWith(':::') ? language : undefined} className="lesson-block">{renderBlock(block, language)}</div>
     </Fragment>)}
   </div>
 }

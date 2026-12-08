@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { taskIds } from '@/entities/course'
 
-const progressKey = 'micro-saas-course.progress'
+const progressKey = 'micro-saas-course.t0-progress'
 
 function readProgress() {
   try {

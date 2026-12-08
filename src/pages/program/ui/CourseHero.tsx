@@ -1,4 +1,4 @@
-import type { CourseModule } from '@/entities/course'
+import { modules, trainingProject, type CourseModule } from '@/entities/course'
 import { translator, type Language } from '@/shared/i18n'
 import { Icon } from '@/shared/ui/Icon'
 import { Orbit } from './Orbit'
@@ -17,8 +17,8 @@ export function CourseHero({ language, done, nextModule }: CourseHeroProps) {
       <Orbit />
       <div className="hero-copy">
         <div className="hero-tag"><Icon name="sparkle" size={15} />{t('Бесплатный практический курс', 'Free practical course', 'Bezpłatny kurs praktyczny')}</div>
-        <h1>{t('От идеи до запуска', 'From idea to launch', 'Od pomysłu do premiery')}<br /><em>AI Micro-SaaS</em></h1>
-        <p>{t('Проверь спрос, создай MVP и привлеки первых пользователей на примере AI Job Search Assistant.', 'Validate demand, build an MVP and find your first users with AI Job Search Assistant as the course project.', 'Sprawdź popyt, zbuduj MVP i pozyskaj pierwszych użytkowników na przykładzie AI Job Search Assistant.')}</p>
+        <h1>{t('От идеи до запуска', 'From idea to launch', 'Od pomysłu do premiery')}<br /><em>{t('Шкала Т‑0', 'T‑0 worksheet', 'Arkusz T‑0')}</em></h1>
+        <p>{t('Сделай в ' + trainingProject + ' первый сценарий: вход психолога, шкала Т‑0 и просмотр клиента по ссылке.', 'Build one workflow in ' + trainingProject + ': psychologist sign-in, T‑0 scores and chart, and client access via link.', 'Zbuduj jeden scenariusz w ' + trainingProject + ': logowanie psychologa, wyniki T‑0, wykres i dostęp klienta przez link.')}</p>
         <a className="button primary hero-button" href={nextModule ? `#${nextModule.id}` : '#checklist'}>
           {done === 0 ? t('Начать обучение', 'Start learning', 'Rozpocznij naukę') : nextModule ? t('Продолжить обучение', 'Continue learning', 'Kontynuuj naukę') : t('Проверить результаты', 'Review results', 'Sprawdź wyniki')}<Icon name="arrow" size={18} />
         </a>
@@ -26,9 +26,9 @@ export function CourseHero({ language, done, nextModule }: CourseHeroProps) {
     </section>
     <div className="stats">
       {[
-        ['calendar', t('10 недель', '10 weeks', '10 tygodni'), t('Продолжительность', 'Duration', 'Czas trwania')],
-        ['clock', t('6–8 часов', '6–8 hours', '6–8 godzin'), t('Нагрузка в неделю', 'Per week', 'Tygodniowo')],
-        ['layers', t('60–80 часов', '60–80 hours', '60–80 godzin'), t('Общий объём', 'Total study time', 'Łączny czas nauki')],
+        ['calendar', String(modules.length), t('Этапов курса', 'Course stages', 'Etapy kursu')],
+        ['clock', '3', t('Экрана MVP', 'MVP screens', 'Ekrany MVP')],
+        ['layers', '2', t('Участника сценария', 'Workflow participants', 'Uczestnicy scenariusza')],
         ['gift', '0 €', t('Стоимость курса', 'Course price', 'Cena kursu')],
       ].map(([icon, value, label]) => <div className={icon === 'gift' ? 'stat panel stat-price' : 'stat panel'} key={icon}>
         <span className="stat-icon"><Icon name={icon} size={21} /></span>

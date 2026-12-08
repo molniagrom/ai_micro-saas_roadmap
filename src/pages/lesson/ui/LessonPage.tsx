@@ -1,4 +1,4 @@
-import { courseTiming, modules, type CourseModule } from '@/entities/course'
+import { modules, type CourseModule } from '@/entities/course'
 import { ModuleTasks, type TaskActions } from '@/features/course-progress'
 import { translate, translator, type Language } from '@/shared/i18n'
 import { Icon } from '@/shared/ui/Icon'
@@ -11,7 +11,6 @@ type LessonPageProps = TaskActions & {
 
 export function LessonPage({ module, language, progress, onToggleTask }: LessonPageProps) {
   const t = translator(language)
-  const { unitHours, weekLabel } = courseTiming(language)
   const moduleIndex = modules.indexOf(module)
   const previousModule = modules[moduleIndex - 1]
   const nextModule = modules[moduleIndex + 1]
@@ -19,12 +18,11 @@ export function LessonPage({ module, language, progress, onToggleTask }: LessonP
   return <div className="reading-layout">
   <a href="#program" className="text-link"><Icon name="back" size={17} />{t('К программе', 'Back to the program', 'Wróć do programu')}</a>
   <header className="page-heading">
-    <p className="module-meta">{t('Модуль', 'Module', 'Moduł')} {String(moduleIndex + 1).padStart(2, '0')} <span>·</span> {weekLabel(module.week)} <span>·</span> {module.hours} {unitHours}</p>
+    <p className="module-meta">{t('Этап', 'Stage', 'Etap')} {moduleIndex + 1} / {modules.length}</p>
     <h1>{translate(language, module.title)}</h1>
     <p>{translate(language, module.goal)}</p>
-    <p className="theory">{t('Теория', 'Theory', 'Teoria')} {module.theory} {unitHours} · {t('Практика', 'Practice', 'Praktyka')} {module.hours - module.theory} {unitHours}</p>
   </header>
-  <CourseMaterials key={module.id} id={module.id} language={language} module />
+  <CourseMaterials key={module.id} id={module.id} language={language} />
   <section className="panel module-tasks">
     <h2>{t('Чек-лист модуля', 'Module checklist', 'Lista zadań modułu')}</h2>
     <ModuleTasks module={module} language={language} progress={progress} onToggleTask={onToggleTask} />

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { trainingProject } from '@/entities/course'
 import { describeProgress, ProgressBar } from '@/features/course-progress'
 import { languages, translator, type Language } from '@/shared/i18n'
 import { Icon } from '@/shared/ui/Icon'
@@ -50,7 +51,7 @@ export function CourseShell({
           <ProgressBar done={done} label={progressLabel} />
           <small>{doneLabel}</small>
         </div>
-        <p><Icon name="target" size={16} /><span>AI Job Search Assistant</span></p>
+        <p><Icon name="target" size={16} /><span>{trainingProject}</span></p>
       </div>
     </aside>
     <div className="workspace">
@@ -84,7 +85,7 @@ export function CourseShell({
       <main id="main" tabIndex={-1} className="content">
         {children}
       </main>
-      <footer className="app-footer">AI Micro-SaaS <span>·</span> AI Job Search Assistant</footer>
+      <footer className="app-footer">AI Micro-SaaS <span>·</span> {trainingProject}</footer>
     </div>
   </div>
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { modules, taskId } from '@/entities/course'
+import { modules, taskId, trainingProject } from '@/entities/course'
 import { translate, type Language } from '@/shared/i18n'
 import { describeProgress } from './progress'
 
@@ -17,7 +17,7 @@ export type ChecklistCopy = {
 function formatChecklist(progress: ReadonlySet<string>, language: Language) {
   const { percent, progressLabel, doneLabel } = describeProgress(progress.size, language)
   return [
-    `AI Micro-SaaS — ${progressLabel}: ${percent}%`,
+    `${trainingProject} — ${progressLabel}: ${percent}%`,
     doneLabel,
     ...modules.map(module => [
       translate(language, module.title),

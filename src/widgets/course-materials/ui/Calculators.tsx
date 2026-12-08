@@ -6,8 +6,8 @@ export type Exercise = 'score' | 'validation' | 'funnel' | 'retention' | 'econom
 export function Calculator({ exercise, language }: { exercise: Exercise; language: Language }) {
   const t = (ru: string, en: string, pl: string) => translate(language, [ru, en, pl])
   const defaults = {
-    score: [0, 0, 0, 0, 0], validation: [100, 10, 5, 2],
-    funnel: [100, 25, 15, 6, 2], retention: [15, 6], economics: [7, 20, 40, 0.01, 0],
+    score: [0, 0, 0, 0, 0], validation: [0, 0, 0, 0],
+    funnel: [20, 14, 12, 8, 6], retention: [15, 6], economics: [0, 0, 0, 0],
   }
   const [values, setValues] = useState<number[]>(defaults[exercise])
   const number = (value: number, digits = 0) => new Intl.NumberFormat(language, {
@@ -19,9 +19,7 @@ export function Calculator({ exercise, language }: { exercise: Exercise; languag
   const money = (amount: number, digits = 2) => `€${number(amount, digits)}`
   const total = values.reduce((sum, current) => sum + current, 0)
   const revenue = value(0) * value(1)
-  const aiCost = value(1) * value(2) * value(3)
-  const visitors = t('Посетители', 'Visitors', 'Odwiedzający')
-  const paid = t('Оплатили доступ', 'Paid for access', 'Zapłacili za dostęp')
+  const variableCost = value(1) * value(2)
   const titles = {
     score: t('Оценка гипотезы', 'Hypothesis score', 'Ocena hipotezy'),
     validation: t('Калькулятор валидации', 'Validation calculator', 'Kalkulator walidacji'),
@@ -37,34 +35,33 @@ export function Calculator({ exercise, language }: { exercise: Exercise; languag
       t('Доступность целевой аудитории', 'Access to the target audience', 'Dostępność odbiorców'),
       t('Доказательства готовности платить', 'Evidence of willingness to pay', 'Dowody gotowości do zapłaty'),
     ],
-    validation: [visitors, t('Заявки', 'Signups', 'Zgłoszenia'), t('Тестировщики', 'Testers', 'Testerzy'), paid],
-    funnel: [visitors, t('Начали пользоваться сервисом', 'Started using the service', 'Zaczęli korzystać z usługi'), t('Получили первый анализ', 'Received their first analysis', 'Otrzymali pierwszą analizę'), t('Вернулись на следующей неделе', 'Returned the following week', 'Wrócili w kolejnym tygodniu'), paid],
+    validation: [t('Приглашённые психологи', 'Invited psychologists', 'Zaproszeni psychologowie'), t('Согласились на показ', 'Agreed to a demo', 'Zgodzili się na demo'), t('Начали демо-сценарий', 'Started the demo workflow', 'Rozpoczęli scenariusz demo'), t('Завершили демо-сценарий', 'Completed the demo workflow', 'Ukończyli scenariusz demo')],
+    funnel: [t('Приглашения клиентов', 'Client invitations', 'Zaproszenia klientów'), t('Активированные приглашения', 'Activated invitations', 'Aktywowane zaproszenia'), t('Получили задание', 'Received an assignment', 'Otrzymali zadanie'), t('Отправили ответ', 'Submitted an answer', 'Wysłali odpowiedź'), t('Ответы проверены', 'Answers reviewed', 'Sprawdzone odpowiedzi')],
     retention: [
-      t('Получили первый результат на первой неделе', 'Received their first result in week one', 'Otrzymali pierwszy wynik w pierwszym tygodniu'),
-      t('Из них выполнили новый анализ на второй неделе', 'Of those, ran another analysis in week two', 'Spośród nich wykonali kolejną analizę w drugim tygodniu'),
+      t('Психологи, назначившие упражнение на первой неделе', 'Psychologists who assigned an exercise in week one', 'Psychologowie, którzy przypisali ćwiczenie w pierwszym tygodniu'),
+      t('Из них назначили упражнение и на второй неделе', 'Of those, assigned an exercise again in week two', 'Spośród nich przypisali ćwiczenie też w drugim tygodniu'),
     ],
     economics: [
       t('Цена подписки в месяц, €', 'Monthly subscription price, €', 'Miesięczna cena subskrypcji, €'),
-      t('Платящие пользователи', 'Paying users', 'Płacący użytkownicy'),
-      t('Анализов на пользователя в месяц', 'Monthly analyses per user', 'Analizy na użytkownika miesięcznie'),
-      t('Цена AI-анализа, €', 'Cost per AI analysis, €', 'Koszt analizy AI, €'),
-      t('Другие расходы в месяц, €', 'Other monthly expenses, €', 'Inne koszty miesięczne, €'),
+      t('Психологи с подпиской', 'Psychologists with a subscription', 'Psychologowie z subskrypcją'),
+      t('Переменные расходы на специалиста в месяц, €', 'Monthly variable cost per practitioner, €', 'Miesięczny koszt zmienny na specjalistę, €'),
+      t('Постоянные расходы в месяц, €', 'Monthly fixed costs, €', 'Miesięczne koszty stałe, €'),
     ],
   }
   const results = {
     score: [[t('Суммарная оценка', 'Total score', 'Łączna ocena'), `${total} / 25`]],
     validation: [
-      [t('Посетитель → заявка', 'Visitor → signup', 'Wizyta → zgłoszenie'), ratio(0, 1)],
-      [t('Заявка → тест', 'Signup → test', 'Zgłoszenie → test'), ratio(1, 2)],
-      [t('Тест → оплата', 'Test → payment', 'Test → płatność'), ratio(2, 3)],
-      [t('Общая конверсия', 'Overall conversion', 'Łączna konwersja'), ratio(0, 3)],
+      [t('Приглашение → согласие', 'Invitation → agreement', 'Zaproszenie → zgoda'), ratio(0, 1)],
+      [t('Согласие → начало демо', 'Agreement → demo start', 'Zgoda → rozpoczęcie demo'), ratio(1, 2)],
+      [t('Начало → завершение демо', 'Demo start → completion', 'Rozpoczęcie → ukończenie demo'), ratio(2, 3)],
+      [t('Завершили демо из приглашённых', 'Completed among invitees', 'Ukończyli wśród zaproszonych'), values.every((count, index) => index === 0 || count <= value(index - 1)) ? ratio(0, 3) : '—'],
     ],
     funnel: [],
     retention: [[t('Удержание за неделю', 'Weekly retention', 'Retencja tygodniowa'), ratio(0, 1)]],
     economics: [
       [t('Месячная выручка', 'Monthly revenue', 'Miesięczny przychód'), money(revenue)],
-      [t('Расходы на AI', 'AI costs', 'Koszty AI'), money(aiCost)],
-      [t('Остаток до налогов, комиссий и оплаты труда', 'Balance before taxes, fees and labor', 'Saldo przed podatkami, opłatami i kosztami pracy'), money(revenue - aiCost - value(4))],
+      [t('Переменные расходы', 'Variable costs', 'Koszty zmienne'), money(variableCost)],
+      [t('Остаток до налогов, комиссий и оплаты труда', 'Balance before taxes, fees and labor', 'Saldo przed podatkami, opłatami i kosztami pracy'), money(revenue - variableCost - value(3))],
     ],
   }
   const notes = {
@@ -73,8 +70,8 @@ export function Calculator({ exercise, language }: { exercise: Exercise; languag
       : t('Сравни гипотезы и проверь оценки на интервью. Это учебная методика.', 'Compare hypotheses and verify the ratings in interviews. This is a learning exercise.', 'Porównaj hipotezy i zweryfikuj oceny w wywiadach. To ćwiczenie edukacyjne.'),
     validation: t('Замени демонстрационные значения своими. Доля рассчитывается для ненулевого предыдущего этапа.', 'Replace the sample values with your own. Ratios require a positive count in the preceding stage.', 'Zastąp przykładowe wartości własnymi. Obliczenie wymaga dodatniej liczby na poprzednim etapie.'),
     funnel: t('Демонстрационные показатели', 'Sample figures', 'Dane przykładowe'),
-    retention: t('Считай одну и ту же группу и учитывай только пользователей, выполнивших новый анализ.', 'Follow the same cohort and count only users who run another analysis.', 'Śledź tę samą grupę i licz tylko użytkowników, którzy wykonali kolejną analizę.'),
-    economics: t('Значения условные. Измерь расход токенов выбранной модели, чтобы рассчитать реальную себестоимость.', 'Figures are illustrative. Measure token usage for your model to estimate actual costs.', 'Wartości są przykładowe. Zmierz zużycie tokenów wybranego modelu, aby oszacować rzeczywiste koszty.'),
+    retention: t('Считай одну и ту же группу психологов на обеих неделях.', 'Follow the same group of psychologists in both weeks.', 'Obserwuj tę samą grupę psychologów w obu tygodniach.'),
+    economics: t('Подставь условные расходы на хостинг, письма и поддержку. Расчёт помогает сравнить варианты подписки.', 'Enter illustrative hosting, email and support costs to compare subscription scenarios.', 'Podaj przykładowe koszty hostingu, poczty i wsparcia, by porównać modele subskrypcji.'),
   }
 
   return <section className="exercise">
@@ -91,7 +88,7 @@ export function Calculator({ exercise, language }: { exercise: Exercise; languag
         <div className={`exercise-fields ${exercise === 'score' ? 'score-fields' : ''}`}>
           {labels[exercise].map((label, index) => {
             const score = exercise === 'score'
-            const step = exercise === 'economics' && [0, 3, 4].includes(index) ? 'any' : 1
+            const step = exercise === 'economics' && index !== 1 ? 'any' : 1
             return <label key={index}>
               <span>{label}</span>
               {score && <strong>{values[index]}/5</strong>}
