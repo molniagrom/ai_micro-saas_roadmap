@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { translate, type Language } from './course'
+import { translate, type Language } from '@/shared/i18n'
 
 export type Exercise = 'score' | 'validation' | 'funnel' | 'retention' | 'economics'
 

@@ -1,9 +1,9 @@
 import { Fragment, useState, type ReactNode } from 'react'
 import { Calculator, type Exercise } from './Calculators'
-import { translate, type Language } from './course'
-import { Icon } from './Icon'
+import { translate, type Language } from '@/shared/i18n'
+import { Icon } from '@/shared/ui/Icon'
 
-const lessons = import.meta.glob<string>('./lessons/*.md', { query: '?raw', import: 'default', eager: true })
+const lessons = import.meta.glob<string>('../content/*.md', { query: '?raw', import: 'default', eager: true })
 const exercises = new Set<string>(['score', 'validation', 'funnel', 'retention', 'economics'])
 
 function inline(text: string): ReactNode[] {
@@ -64,8 +64,8 @@ function renderBlock(block: string, language: Language) {
   return <p>{lines.map((line, i) => <Fragment key={i}>{i > 0 && <br />}{inline(line)}</Fragment>)}</p>
 }
 
-export function Lesson({ id, language, module = false }: { id: string; language: Language; module?: boolean }) {
-  const text = lessons[`./lessons/${id}.md`] ?? ''
+export function CourseMaterials({ id, language, module = false }: { id: string; language: Language; module?: boolean }) {
+  const text = lessons[`../content/${id}.md`] ?? ''
   const blocks = text.replaceAll('\r', '').trim().split(/\n\s*\n/)
   return <div className="lesson" lang="ru">
     {language !== 'ru' && <p className="language-note" lang={language}><Icon name="globe" size={17} />{translate(language, ['', 'Original course material in Russian', 'Oryginalne materiały w języku rosyjskim'])}</p>}

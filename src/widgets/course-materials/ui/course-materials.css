@@ -1,0 +1,34 @@
+.lesson { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: clamp(16px, 3.2vw, 35px); color: var(--reading-text); font-size: 14px; line-height: 1.65; }
+.lesson-block + .lesson-block { margin-top: 13px; }
+.lesson h3 { margin-top: 23px; font-size: 20px; line-height: 1.35; color: var(--ink); letter-spacing: -.02em; }
+.lesson-block:first-of-type > h3 { margin-top: 0; }
+.lesson ul, .lesson ol { padding-left: 23px; margin: 0; }
+.lesson li + li { margin-top: 4px; }
+.lesson a:not(.button) { color: var(--info); text-decoration: underline; text-underline-offset: 2px; }
+.lesson code { color: var(--primary); background: var(--surface-subtle); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+.lesson blockquote { margin: 0; border-left: 3px solid var(--primary); background: var(--surface-subtle); padding: 12px 15px; border-radius: 0 7px 7px 0; }
+.language-note { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; color: var(--info); }
+.table-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 480px; }
+th, td { padding: 9px 11px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { color: var(--ink); background: var(--surface-subtle); }
+tbody tr:last-child td { border-bottom: 0; }
+.exercise { padding: 16px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface-subtle); }
+.exercise h3 { margin: 0 0 12px; }
+.exercise > p { color: var(--text-secondary); margin-top: 12px; font-size: 13px; }
+.exercise-fields, .exercise-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr)); gap: 10px; }
+.exercise-fields label { display: grid; align-content: space-between; gap: 5px; font-size: 13px; font-weight: 650; }
+.exercise-fields input { width: 100%; min-width: 0; accent-color: var(--primary); }
+.exercise-fields input[type=number] { border: 1px solid var(--input-border); border-radius: 6px; background: var(--surface); color: var(--ink); padding: 7px; }
+.exercise-results { margin-top: 13px; }
+.exercise-results > div { padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
+.exercise-results dt { font-size: 12px; }
+.exercise-results dd { font-size: 22px; color: var(--primary); font-weight: 750; }
+.score-fields { grid-template-columns: 1fr; }
+.score-fields label { grid-template-columns: 1fr auto; }
+.score-fields input { grid-column: 1 / -1; margin: 0; }
+.lesson .funnel { list-style: none; padding: 0; }
+.funnel li > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; }
+.funnel li + li { margin-top: 9px; }
+.exercise .button { margin-top: 13px; }
+.demo-result { margin-top: 13px; }

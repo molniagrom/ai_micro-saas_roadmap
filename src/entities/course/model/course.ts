@@ -1,8 +1,4 @@
-export type Language = 'ru' | 'en' | 'pl'
-type Localized = readonly [string, string, string]
-
-export const languages: Language[] = ['ru', 'en', 'pl']
-export const translate = (language: Language, value: Localized) => value[languages.indexOf(language)]
+import type { Localized } from '@/shared/i18n'
 
 export const modules = [
   { id: 'idea', icon: 'light', week: '1', hours: 7, theory: 2,

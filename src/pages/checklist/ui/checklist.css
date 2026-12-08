@@ -1,0 +1,14 @@
+.checklist-summary h2 { font-size: 16px; letter-spacing: -.02em; }
+.checklist-summary p { margin-top: 4px; color: var(--text-secondary); font-size: 13px; }
+.checklist-summary { padding: 16px; display: grid; grid-template-columns: 1fr auto; gap: 11px; align-items: center; }
+.checklist-summary > strong { font-size: 26px; color: var(--primary); }
+.checklist-summary progress, .copy-fallback { grid-column: 1 / -1; }
+.checklist-summary .button { justify-self: start; }
+.checklist-summary [role=status] { font-weight: 700; font-size: 13px; color: var(--success); }
+.copy-fallback textarea { background: var(--surface); color: var(--ink); display: block; width: 100%; margin: 6px 0; border: 1px solid var(--line); border-radius: 6px; padding: 9px; }
+.checklist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 15px; }
+
+@media (max-width: 520px) {
+  .checklist-grid { grid-template-columns: 1fr; gap: 9px; }
+  .checklist-summary .button, .checklist-summary [role=status] { grid-column: 1 / -1; }
+}

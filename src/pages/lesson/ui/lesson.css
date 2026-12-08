@@ -1,0 +1,6 @@
+.page-heading .module-meta { font-size: 12px; font-weight: 750; color: var(--primary); margin: 17px 0 9px; }
+.module-meta span { margin: 0 3px; }
+.page-heading .theory { font-size: 12px; }
+.reading-layout { max-width: 950px; margin: 0 auto; }
+.lesson-footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+.reading-layout > .module-tasks { margin-top: 15px; }
